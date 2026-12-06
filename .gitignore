@@ -1,0 +1,20 @@
+# Ignore datasets and large files
+data/
+*.tar
+*.tar.gz
+*.zip
+*.csv
+*.xlsx
+*.soft
+*.gz
+
+# Ignore virtual environments
+venv/
+env/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
