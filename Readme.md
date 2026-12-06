@@ -1,39 +1,42 @@
-
-
-```markdown
 # Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
 
 ## Overview
 
-This repository contains an integrative multi-omics computational framework designed to investigate the molecular mechanisms driving Temozolomide (TMZ) resistance in Glioblastoma (GBM). 
+This repository contains an integrative multi-omics computational framework designed to investigate the molecular mechanisms driving Temozolomide (TMZ) resistance in Glioblastoma (GBM).
 
-The study addresses a critical clinical paradox: while *MGMT* promoter methylation is the standard predictive biomarker for TMZ response, a significant subset of patients with methylated *MGMT* still experience rapid disease progression. This suggests that TMZ resistance is driven by a complex network beyond a single gene.
+The study addresses a critical clinical paradox: although **MGMT promoter methylation** is an established predictive biomarker for TMZ response, a significant subset of patients with methylated MGMT still experience rapid disease progression. This suggests that TMZ resistance may be driven by a complex molecular network involving mechanisms beyond a single gene.
 
-The pipeline bridges this gap by integrating:
-1. **Multi-Omics Data Integration:** Combining clinical parameters (Age, Treatment) with DNA methylation profiles and DNA repair gene signatures (MMR, BER, DDR).
-2. **Interpretable Machine Learning:** Utilizing an Elastic Net regularized logistic regression model tailored for small-sample, high-dimensional data to predict rapid disease progression.
-3. **Explainable AI (SHAP):** Decoding the "black-box" of the AI to reveal that specific novel epigenetic probes (e.g., *cg26374823*, *cg11126247*) exert a higher predictive weight than *MGMT* status itself.
-4. **Clinical Utility:** Demonstrating superior net clinical benefit using Decision Curve Analysis (DCA) and Calibration Curves.
+To investigate this phenomenon, the proposed pipeline integrates clinical, epigenetic, and transcriptomic information with interpretable machine learning and explainable AI techniques.
+
+The framework combines:
+
+1. **Multi-Omics Data Integration:** Integration of clinical parameters (age and treatment), DNA methylation profiles, and DNA repair gene signatures, including Mismatch Repair (MMR), Base Excision Repair (BER), and DNA Damage Response (DDR).
+2. **Interpretable Machine Learning:** Application of Elastic Net regularized logistic regression, designed for small-sample, high-dimensional datasets.
+3. **Explainable AI (SHAP):** Identification and interpretation of molecular features associated with rapid disease progression, including candidate methylation probes such as `cg26374823` and `cg11126247`.
+4. **Clinical Utility Assessment:** Evaluation of predictive performance, calibration, and potential clinical net benefit using Decision Curve Analysis (DCA).
 
 ---
 
-## Who Should Use This Repository
+## Who Should Use This Repository?
 
-This repository is designed for:
-- Bioinformatics researchers working on neuro-oncology and epigenetics.
-- Data scientists applying machine learning to high-dimensional biological data (small-n, large-p).
-- Researchers interested in Explainable AI (SHAP) for clinical decision support.
-- Oncologists exploring novel biomarkers beyond standard-of-care paradigms.
+This repository is intended for:
+
+- Bioinformatics researchers working in neuro-oncology and cancer epigenetics.
+- Data scientists developing machine learning models for high-dimensional biological datasets.
+- Researchers interested in Explainable AI (SHAP) and interpretable clinical prediction models.
+- Cancer researchers investigating molecular biomarkers beyond conventional clinical predictors.
+- Researchers studying DNA repair mechanisms and treatment resistance in glioblastoma.
 
 ---
 
 ## Key Features
 
-- **Targeted Feature Engineering:** Extraction and filtration of 623 methylation probes associated with DNA damage response and epigenetic regulation pathways.
-- **Robust Modeling:** Implementation of Elastic Net (L1/L2) within a 5-Fold Stratified Cross-Validation framework to prevent overfitting.
-- **Explainable AI (SHAP):** Identifies feature contributions (e.g., novel methylation probes driving resistance) and maps them back to biological mechanisms.
-- **Clinical Validation:** Includes Calibration Curves and Decision Curve Analysis (DCA) to evaluate net clinical benefit.
-- **Reproducible Pipeline:** End-to-end scripts from raw GEO data parsing to final publication-ready figures.
+- **Targeted Feature Engineering:** Extraction and filtering of 623 methylation probes associated with DNA damage response and epigenetic regulation pathways.
+- **Regularized Machine Learning:** Implementation of Elastic Net (L1/L2) logistic regression.
+- **Cross-Validation:** Stratified 5-fold cross-validation to evaluate model generalizability.
+- **Explainable AI:** SHAP-based interpretation of feature contributions and identification of candidate molecular biomarkers.
+- **Clinical Validation:** Evaluation using ROC curves, calibration curves, and Decision Curve Analysis.
+- **Reproducible Pipeline:** End-to-end computational workflow, from GEO data processing to publication-ready visualizations.
 
 ---
 
@@ -41,23 +44,40 @@ This repository is designed for:
 
 ### Multi-Omics Prediction and Interpretability
 
-The Elastic Net model (trained on the GSE104293 cohort) achieved a robust cross-validated AUC of **0.621**. Crucially, SHAP analysis revealed that specific novel epigenetic markers outweighed traditional clinical features.
+The Elastic Net model, trained using the GSE104293 cohort, achieved a cross-validated Area Under the ROC Curve (AUC) of **0.621**.
 
-**Figure 1. SHAP Summary Plot**
-This plot reveals that specific novel methylation probes (e.g., *cg26374823*) have a stronger impact on predicting fast progression than the *MGMT* status itself.
+SHAP-based interpretation identified several candidate methylation probes with potentially important contributions to model predictions, including `cg26374823`.
+
+These findings suggest that epigenetic features beyond MGMT status may contribute to the prediction of rapid disease progression.
+
+### Figure 1. SHAP Summary Plot
+
+The SHAP summary plot illustrates the contribution and distribution of individual features in the model predictions.
+
 ![SHAP Summary Plot](figures/SHAP_Summary_Plot.png)
 
-**Figure 2. Top 10 Features Driving Model Prediction**
-Logistic regression coefficients confirming the dominance of epigenetic markers over traditional MGMT.
+### Figure 2. Top 10 Features Driving Model Predictions
+
+Feature importance based on logistic regression coefficients, highlighting the relative contributions of selected epigenetic and clinical variables.
+
 ![Feature Importance](figures/Feature_Importance.png)
 
-**Figure 3. ROC Curve (Multi-Omics vs. Baseline)**
-Comparison of the Multi-Omics AI model against the clinical baseline (MGMT-only).
+### Figure 3. ROC Curve: Multi-Omics Model vs. Baseline
+
+Comparison of the proposed multi-omics model with the MGMT-only clinical baseline.
+
 ![ROC Curve](figures/ROC_ElasticNet_Final.png)
 
-**Figure 4. Clinical Utility (DCA and Calibration)**
-*(Left)* Decision Curve Analysis (DCA) showing the net benefit of the proposed model. *(Right)* Calibration curve demonstrating the agreement between predicted probabilities and actual outcomes.
+### Figure 4. Clinical Utility Assessment
+
+Decision Curve Analysis (DCA) and calibration assessment of the proposed predictive model.
+
+**Left:** Decision Curve Analysis showing net benefit across different threshold probabilities.
+
+**Right:** Calibration curve comparing predicted probabilities with observed outcomes.
+
 ![DCA Curve](figures/DCA_Curve.png)
+
 ![Calibration Curve](figures/Calibration_Curve.png)
 
 ---
@@ -65,30 +85,45 @@ Comparison of the Multi-Omics AI model against the clinical baseline (MGMT-only)
 ## Quick Start
 
 ### Prerequisites
+
 - Python 3.10 or higher
-- 8GB+ RAM (16GB recommended for handling raw methylation series matrices)
+- 8 GB RAM minimum
+- 16 GB RAM recommended for processing raw methylation datasets
+- Internet connection for downloading GEO datasets
 
-### Installation
+### 1. Clone the Repository
 
-**1. Clone the repository:**
 ```bash
 git clone https://github.com/AlirezaRahi/GBM_TMZ_MultiOmics.git
 cd GBM_TMZ_MultiOmics
 ```
 
-**2. Create a virtual environment (optional but recommended):**
+### 2. Create a Virtual Environment
+
+**Windows:**
+
 ```bash
 python -m venv venv
-# On Windows use `venv\Scripts\activate`
-# On Linux/macOS use `source venv/bin/activate`
+venv\Scripts\activate
 ```
 
-**3. Install required packages:**
+**Linux / macOS:**
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Requirements (`requirements.txt`)
+### Requirements
+
+The main Python dependencies include:
+
 ```text
 pandas>=1.5.0
 numpy>=1.23.0
@@ -105,13 +140,20 @@ mygene>=3.2.2
 ## Dataset Setup
 
 ### GEO Data Preparation
-Download the required datasets directly from NCBI GEO and place them in the `data/` directory:
-- **GSE104293** (Primary clinical & methylation validation cohort)
-- **GSE143843** (GBM discovery cohort for epigenetic probes)
-- **GSE263890 & GSE232173** (Transcriptomic data)
+
+Download the required datasets from the NCBI Gene Expression Omnibus (GEO) database and place them in the `data/` directory.
+
+| Dataset | Description |
+|---|---|
+| GSE104293 | Primary clinical and methylation validation cohort |
+| GSE143843 | GBM discovery cohort for epigenetic probes |
+| GSE263890 | Transcriptomic data |
+| GSE232173 | Transcriptomic data |
 
 ### Dataset Directory Structure
-Organize the downloaded datasets as follows:
+
+Organize the downloaded files as follows:
+
 ```text
 data/
 ├── GSE104293_series_matrix.txt.gz
@@ -122,12 +164,18 @@ data/
 └── GSE232173_count_data_24_cells.txt.gz
 ```
 
+**Note:** Dataset filenames should match the names expected by the corresponding preprocessing scripts.
+
 ---
 
 ## Usage Instructions
 
-### 1. Data Preprocessing & Feature Extraction
-Run the scripts sequentially to extract clinical data, map Ensembl IDs to Gene Symbols, and filter the massive 2GB methylation file down to the 623 target probes.
+The computational workflow is organized into three main stages.
+
+### Stage 1. Data Preprocessing and Feature Extraction
+
+Run the following scripts sequentially to inspect the datasets, extract transcriptomic information, filter methylation probes, and retrieve clinical and survival variables.
+
 ```bash
 python scripts/01_inspect_data.py
 python scripts/03_extract_expression.py
@@ -135,98 +183,207 @@ python scripts/05_filter_methylation.py
 python scripts/06_extract_survival_clinical.py
 ```
 
-### 2. Data Integration & Model Training (SHAP)
-Run the integration script and train the Multi-Omics model. This script generates the SHAP values.
+This stage includes:
+
+- Initial dataset inspection.
+- Ensembl ID to Gene Symbol mapping.
+- Methylation probe filtering.
+- Clinical and survival data extraction.
+- Preparation of molecular features for downstream analysis.
+
+### Stage 2. Multi-Omics Data Integration and SHAP Analysis
+
+Execute the following scripts to extract methylation features from GSE104293, integrate the available variables, and train the interpretable multi-omics model.
+
 ```bash
 python scripts/12_extract_gse104293_meth.py
 python scripts/13_train_multiomics_shap.py
 ```
 
-### 3. Final Model Optimization & Figures
-Run the Elastic Net optimization and generate the final publication-ready figures (ROC, DCA, Calibration).
+This stage generates SHAP values and evaluates the contribution of individual features to model predictions.
+
+### Stage 3. Final Model Optimization and Figure Generation
+
+Run the final Elastic Net optimization and visualization scripts.
+
 ```bash
 python scripts/17_final_elastic_net.py
 python scripts/18_final_paper_figures.py
 ```
+
+The generated outputs include:
+
+- ROC curves.
+- Feature importance plots.
+- SHAP visualizations.
+- Decision Curve Analysis.
+- Calibration curves.
 
 ---
 
 ## Model Architecture
 
 ### Elastic Net Logistic Regression
-- **Input Features:** Clinical variables (Age, MGMT status, Treatment) + Top 15 selected Methylation Probes.
-- **Preprocessing:** Standard Scaling (`StandardScaler`) to normalize features.
-- **Feature Selection:** `SelectKBest` (ANOVA F-value) selecting the top 15 features.
-- **Classifier:** Elastic Net (`l1_ratio=0.5`, `C=0.5`) to handle high dimensionality and multicollinearity.
-- **Validation:** Strict 5-Fold Stratified Cross-Validation to prevent data leakage.
+
+The final predictive model uses Elastic Net regularized logistic regression.
+
+**Input Features**
+
+- Clinical variables: Age, MGMT status, and treatment information.
+- Selected methylation features: Top 15 methylation probes.
+
+**Preprocessing**
+
+StandardScaler is applied to normalize numerical input features.
+
+**Feature Selection**
+
+SelectKBest using the ANOVA F-value is employed to select the top 15 features.
+
+**Classifier**
+
+Elastic Net Logistic Regression with the following hyperparameters:
+
+```python
+l1_ratio = 0.5
+C = 0.5
+```
+
+**Validation Strategy**
+
+Stratified 5-fold cross-validation is used to evaluate model performance and reduce the risk of overfitting.
 
 ---
 
 ## Citation
 
-If you use this code in your research, please cite:
+If you use this repository in your research, please cite the following work:
 
-> **[Citation will be updated upon publication]**
+**Title:** Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
+
+**Authors:** Alireza Rahi
+
+**DOI:** To be updated.
+
+**Publication Status:** Under Review / To be updated.
 
 ---
 
-## Publication
+## Publication Information
 
-- **Title:** Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
-- **Journal:** Under Review / To be updated
-- **DOI:** To be updated
-- **GitHub Release:** v1.0.0
+| Field | Information |
+|---|---|
+| Research Title | Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma |
+| Journal | Under Review / To be updated |
+| DOI | To be updated |
+| GitHub Release | v1.0.0 |
+| Version | 1.0.0 |
 
 ---
 
 ## License
 
-This work is licensed under a **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)**.
+This repository is licensed under the **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)**.
 
-*Commercial Use: For commercial licensing or collaboration inquiries, please contact the author directly.*
+Commercial use, redistribution, or derivative works are subject to the terms of this license.
+
+For commercial licensing or research collaboration inquiries, please contact the author directly.
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
-**Q1: Why did you use Elastic Net instead of XGBoost for the final model?**
-A: In clinical datasets with a small sample size (n=132) and a high number of features (623 probes), complex tree-based models like XGBoost often overfit. Elastic Net (L1/L2 regularization) provides a simpler, more robust linear model that performs better in cross-validation and offers interpretable coefficients.
+### Q1. Why was Elastic Net selected instead of XGBoost?
 
-**Q2: Why is the AUC around 0.62?**
-A: In highly heterogeneous clinical trials and brain tumors, achieving an AUC > 0.9 usually indicates data leakage or overfitting. An AUC of 0.62 in strict 5-fold cross-validation reflects a true, generalizable biological signal that is consistent with the complex, multi-factorial nature of TMZ resistance.
+Clinical datasets with relatively small sample sizes and high-dimensional feature spaces are particularly vulnerable to overfitting.
 
-**Q3: What was the biggest discovery of this study?**
-A: Through SHAP analysis, we discovered that specific novel methylation probes (e.g., *cg26374823*) are significantly more important for predicting rapid progression than the traditional *MGMT* promoter status. This proves that TMZ resistance is a network-driven event.
+In this study, the dataset contains approximately 132 samples and 623 candidate methylation probes.
 
-**Q4: How do I resolve SHAP/XGBoost compatibility errors?**
-A: If you encounter the `could not convert string to float` error in SHAP, ensure you are using `xgboost<2.0.0`. You can install this via `pip install "xgboost<2.0.0"`.
+Elastic Net combines L1 and L2 regularization, providing a mechanism for feature selection and controlling model complexity. It also offers interpretable coefficients, making it suitable for exploratory analysis in small-sample biomedical datasets.
+
+### Q2. Why is the AUC approximately 0.62?
+
+The cross-validated AUC of 0.621 indicates modest predictive discrimination.
+
+Glioblastoma is a biologically heterogeneous disease, and treatment resistance is influenced by multiple molecular and clinical mechanisms.
+
+The observed performance highlights the difficulty of predicting rapid disease progression using a relatively small cohort. However, an AUC of 0.62 does not by itself establish generalizability or clinical validity. Independent external validation is required.
+
+### Q3. What is the main finding of this study?
+
+SHAP analysis identified candidate methylation probes, including `cg26374823`, that contributed to model predictions beyond conventional MGMT status.
+
+These findings support further investigation of epigenetic features and DNA repair-related pathways as potential contributors to TMZ resistance.
+
+Importantly, feature importance in a predictive model does not establish a causal biological mechanism or prove that a candidate biomarker is clinically superior to MGMT.
+
+### Q4. How can SHAP/XGBoost compatibility errors be resolved?
+
+If you encounter compatibility issues, particularly errors involving SHAP and XGBoost, verify that the installed versions are compatible.
+
+For environments requiring an XGBoost version below 2.0.0, use:
+
+```bash
+pip install "xgboost<2.0.0"
+```
 
 ---
 
 ## Troubleshooting
 
-**Issue: Reading the 2GB methylation file crashes Python.**
-- **Solution:** The raw `GSE143843_methylation_beta_450k.csv` file is very large. The script `05_filter_methylation.py` processes this file in chunks (`chunksize=50000`) to prevent memory overflow. Ensure you have at least 8GB of RAM.
+### Issue 1. Python crashes when reading the 2 GB methylation file.
 
-**Issue: `ImportError: cannot import name 'interp' from 'scipy'`**
-- **Solution:** Newer versions of SciPy removed the `interp` function. Use `np.interp` from NumPy instead (implemented in our scripts).
+**Solution:**
+
+The raw GSE143843 methylation beta-value file can require substantial memory.
+
+The script `05_filter_methylation.py` processes the file in chunks using:
+
+```python
+chunksize = 50000
+```
+
+This reduces memory consumption during methylation probe filtering.
+
+At least 8 GB of RAM is recommended, with 16 GB preferred.
+
+### Issue 2. ImportError: cannot import name 'interp' from 'scipy'
+
+**Solution:**
+
+Newer versions of SciPy no longer expose the deprecated `interp` function.
+
+Use NumPy interpolation instead:
+
+```python
+np.interp()
+```
+
+This approach is compatible with current NumPy versions.
 
 ---
 
 ## Contact
 
 **Alireza Rahi**
-- Email: [alireza.rahi@outlook.com](mailto:alireza.rahi@outlook.com)
+
+- Email: alireza.rahi@outlook.com
 - LinkedIn: [Alireza Rahi](https://www.linkedin.com/in/alireza-rahi-6938b4154/)
-- Google Scholar: [AlirezaRahi](https://scholar.google.com/citations?user=I2ASqS0AAAAJ&hl=en)
+- GitHub: [AlirezaRahi](https://github.com/AlirezaRahi)
+- Google Scholar: [Alireza Rahi](https://scholar.google.com/citations?user=I2ASqS0AAAAJ)
 
 ---
 
-**Disclaimer:** This tool is intended for research purposes only. Clinical decisions should not be made solely based on the output of this software without verification by qualified medical professionals.
+## Disclaimer
+
+This repository is intended for research and educational purposes only.
+
+The computational models and predictive outputs presented here are not intended to replace professional medical judgment, clinical assessment, or established treatment guidelines.
+
+Clinical decisions should not be made solely on the basis of this software without independent validation and assessment by qualified healthcare professionals.
+
+---
 
 **Last Updated:** December 2026
-**Version:** 1.0.0
-```
 
-```
-حالا صفحه گیت‌هابت رو رفرش کن، همه چیز کاملاً تمیز و مرتب نمایش داده میشه!
+**Version:** 1.0.0
