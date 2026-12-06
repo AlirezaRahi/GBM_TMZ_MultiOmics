@@ -1,4 +1,6 @@
-markdown
+
+
+```markdown
 # Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
 
 ## Overview
@@ -72,17 +74,22 @@ Comparison of the Multi-Omics AI model against the clinical baseline (MGMT-only)
 ```bash
 git clone https://github.com/AlirezaRahi/GBM_TMZ_MultiOmics.git
 cd GBM_TMZ_MultiOmics
-2. Create a virtual environment (optional but recommended):
+```
 
-bash
+**2. Create a virtual environment (optional but recommended):**
+```bash
 python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-3. Install required packages:
+# On Windows use `venv\Scripts\activate`
+# On Linux/macOS use `source venv/bin/activate`
+```
 
-bash
+**3. Install required packages:**
+```bash
 pip install -r requirements.txt
-Requirements (requirements.txt)
-text
+```
+
+### Requirements (`requirements.txt`)
+```text
 pandas>=1.5.0
 numpy>=1.23.0
 scikit-learn>=1.2.0
@@ -91,20 +98,21 @@ shap>=0.41.0
 matplotlib>=3.6.0
 seaborn>=0.12.0
 mygene>=3.2.2
-Dataset Setup
-GEO Data Preparation
-Download the required datasets directly from NCBI GEO and place them in the data/ directory:
+```
 
-GSE104293 (Primary clinical & methylation validation cohort)
+---
 
-GSE143843 (GBM discovery cohort for epigenetic probes)
+## Dataset Setup
 
-GSE263890 & GSE232173 (Transcriptomic data)
+### GEO Data Preparation
+Download the required datasets directly from NCBI GEO and place them in the `data/` directory:
+- **GSE104293** (Primary clinical & methylation validation cohort)
+- **GSE143843** (GBM discovery cohort for epigenetic probes)
+- **GSE263890 & GSE232173** (Transcriptomic data)
 
-Dataset Directory Structure
+### Dataset Directory Structure
 Organize the downloaded datasets as follows:
-
-text
+```text
 data/
 ├── GSE104293_series_matrix.txt.gz
 ├── GSE104293_Matrix_signal_intensities_BADY.csv.gz
@@ -112,90 +120,113 @@ data/
 ├── GSE143843_RAW.tar
 ├── GSE263890_gene_counts_raw.csv.gz
 └── GSE232173_count_data_24_cells.txt.gz
-Usage Instructions
-1. Data Preprocessing & Feature Extraction
-Run the scripts sequentially to extract clinical data, map Ensembl IDs to Gene Symbols, and filter the massive 2GB methylation file down to the 623 target probes.
+```
 
-bash
+---
+
+## Usage Instructions
+
+### 1. Data Preprocessing & Feature Extraction
+Run the scripts sequentially to extract clinical data, map Ensembl IDs to Gene Symbols, and filter the massive 2GB methylation file down to the 623 target probes.
+```bash
 python scripts/01_inspect_data.py
 python scripts/03_extract_expression.py
 python scripts/05_filter_methylation.py
 python scripts/06_extract_survival_clinical.py
-2. Data Integration & Model Training (SHAP)
-Run the integration script and train the Multi-Omics model. This script generates the SHAP values.
+```
 
-bash
+### 2. Data Integration & Model Training (SHAP)
+Run the integration script and train the Multi-Omics model. This script generates the SHAP values.
+```bash
 python scripts/12_extract_gse104293_meth.py
 python scripts/13_train_multiomics_shap.py
-3. Final Model Optimization & Figures
-Run the Elastic Net optimization and generate the final publication-ready figures (ROC, DCA, Calibration).
+```
 
-bash
+### 3. Final Model Optimization & Figures
+Run the Elastic Net optimization and generate the final publication-ready figures (ROC, DCA, Calibration).
+```bash
 python scripts/17_final_elastic_net.py
 python scripts/18_final_paper_figures.py
-Model Architecture
-Elastic Net Logistic Regression
-Input Features: Clinical variables (Age, MGMT status, Treatment) + Top 15 selected Methylation Probes.
+```
 
-Preprocessing: Standard Scaling (StandardScaler) to normalize features.
+---
 
-Feature Selection: SelectKBest (ANOVA F-value) selecting the top 15 features.
+## Model Architecture
 
-Classifier: Elastic Net (l1_ratio=0.5, C=0.5) to handle high dimensionality and multicollinearity.
+### Elastic Net Logistic Regression
+- **Input Features:** Clinical variables (Age, MGMT status, Treatment) + Top 15 selected Methylation Probes.
+- **Preprocessing:** Standard Scaling (`StandardScaler`) to normalize features.
+- **Feature Selection:** `SelectKBest` (ANOVA F-value) selecting the top 15 features.
+- **Classifier:** Elastic Net (`l1_ratio=0.5`, `C=0.5`) to handle high dimensionality and multicollinearity.
+- **Validation:** Strict 5-Fold Stratified Cross-Validation to prevent data leakage.
 
-Validation: Strict 5-Fold Stratified Cross-Validation to prevent data leakage.
+---
 
-Citation
+## Citation
+
 If you use this code in your research, please cite:
 
-[Citation will be updated upon publication]
+> **[Citation will be updated upon publication]**
 
-Publication
-Title: Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
+---
 
-Journal: Under Review / To be updated
+## Publication
 
-DOI: To be updated
+- **Title:** Beyond MGMT Promoter Methylation: An Interpretable Multi-Omics Machine Learning Framework for Understanding Temozolomide Resistance in Glioblastoma
+- **Journal:** Under Review / To be updated
+- **DOI:** To be updated
+- **GitHub Release:** v1.0.0
 
-GitHub Release: v1.0.0
+---
 
-License
-This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+## License
 
-Commercial Use: For commercial licensing or collaboration inquiries, please contact the author directly.
+This work is licensed under a **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)**.
 
-Frequently Asked Questions (FAQ)
-Q1: Why did you use Elastic Net instead of XGBoost for the final model?
+*Commercial Use: For commercial licensing or collaboration inquiries, please contact the author directly.*
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+**Q1: Why did you use Elastic Net instead of XGBoost for the final model?**
 A: In clinical datasets with a small sample size (n=132) and a high number of features (623 probes), complex tree-based models like XGBoost often overfit. Elastic Net (L1/L2 regularization) provides a simpler, more robust linear model that performs better in cross-validation and offers interpretable coefficients.
 
-Q2: Why is the AUC around 0.62?
+**Q2: Why is the AUC around 0.62?**
 A: In highly heterogeneous clinical trials and brain tumors, achieving an AUC > 0.9 usually indicates data leakage or overfitting. An AUC of 0.62 in strict 5-fold cross-validation reflects a true, generalizable biological signal that is consistent with the complex, multi-factorial nature of TMZ resistance.
 
-Q3: What was the biggest discovery of this study?
-A: Through SHAP analysis, we discovered that specific novel methylation probes (e.g., cg26374823) are significantly more important for predicting rapid progression than the traditional MGMT promoter status. This proves that TMZ resistance is a network-driven event.
+**Q3: What was the biggest discovery of this study?**
+A: Through SHAP analysis, we discovered that specific novel methylation probes (e.g., *cg26374823*) are significantly more important for predicting rapid progression than the traditional *MGMT* promoter status. This proves that TMZ resistance is a network-driven event.
 
-Q4: How do I resolve SHAP/XGBoost compatibility errors?
-A: If you encounter the could not convert string to float error in SHAP, ensure you are using xgboost<2.0.0. You can install this via pip install "xgboost<2.0.0".
+**Q4: How do I resolve SHAP/XGBoost compatibility errors?**
+A: If you encounter the `could not convert string to float` error in SHAP, ensure you are using `xgboost<2.0.0`. You can install this via `pip install "xgboost<2.0.0"`.
 
-Troubleshooting
-Issue: Reading the 2GB methylation file crashes Python.
+---
 
-Solution: The raw GSE143843_methylation_beta_450k.csv file is very large. The script 05_filter_methylation.py processes this file in chunks (chunksize=50000) to prevent memory overflow. Ensure you have at least 8GB of RAM.
+## Troubleshooting
 
-Issue: ImportError: cannot import name 'interp' from 'scipy'
+**Issue: Reading the 2GB methylation file crashes Python.**
+- **Solution:** The raw `GSE143843_methylation_beta_450k.csv` file is very large. The script `05_filter_methylation.py` processes this file in chunks (`chunksize=50000`) to prevent memory overflow. Ensure you have at least 8GB of RAM.
 
-Solution: Newer versions of SciPy removed the interp function. Use np.interp from NumPy instead (implemented in our scripts).
+**Issue: `ImportError: cannot import name 'interp' from 'scipy'`**
+- **Solution:** Newer versions of SciPy removed the `interp` function. Use `np.interp` from NumPy instead (implemented in our scripts).
 
-Contact
-Alireza Rahi
+---
 
-Email: alireza.rahi@outlook.com
+## Contact
 
-LinkedIn: Alireza Rahi
+**Alireza Rahi**
+- Email: [alireza.rahi@outlook.com](mailto:alireza.rahi@outlook.com)
+- LinkedIn: [Alireza Rahi](https://www.linkedin.com/in/alireza-rahi-6938b4154/)
+- Google Scholar: [AlirezaRahi](https://scholar.google.com/citations?user=I2ASqS0AAAAJ&hl=en)
 
-Google Scholar: AlirezaRahi
+---
 
-Disclaimer: This tool is intended for research purposes only. Clinical decisions should not be made solely based on the output of this software without verification by qualified medical professionals.
+**Disclaimer:** This tool is intended for research purposes only. Clinical decisions should not be made solely based on the output of this software without verification by qualified medical professionals.
 
-Last Updated: December 2026
-Version: 1.0.0
+**Last Updated:** December 2026
+**Version:** 1.0.0
+```
+
+```
+حالا صفحه گیت‌هابت رو رفرش کن، همه چیز کاملاً تمیز و مرتب نمایش داده میشه!
