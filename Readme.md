@@ -263,7 +263,7 @@ If you use this repository in your research, please cite the following work:
 
 **Authors:** Alireza Rahi
 
-**DOI:** To be updated.
+**DOI:** https://doi.org/10.21203/rs.3.rs-12006401/v1
 
 **Publication Status:** Under Review / To be updated.
 
